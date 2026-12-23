@@ -1,8 +1,8 @@
 # Ship stack: Postgres + Wasp server + static client (full app in Docker).
 # Bind to 127.0.0.1 only. Use with: docker compose -f docker-compose.ship.yml --env-file .env.ship up --build -d
 #
-# Separate project/volume from docker-compose.yml (dev Postgres only + wasp start in WSL).
-# API published on host :3002 so wasp start (:3001) can keep running in parallel.
+# Separate project/volume from docker-compose.yml (dev Postgres only + wasp dev in WSL).
+# API published on host :3002 so wasp dev (:3001) can keep running in parallel.
 
 name: zastermaster-ship
 
@@ -32,7 +32,7 @@ services:
       dockerfile: ship/Dockerfile
       target: server-production
       args:
-        WASP_VERSION: ${WASP_VERSION:-0.24.0}
+        WASP_VERSION: ${WASP_VERSION:-0.27.0}
     container_name: zastermaster-ship-server
     restart: unless-stopped
     depends_on:
@@ -46,7 +46,7 @@ services:
       WASP_SERVER_URL: ${WASP_SERVER_URL:-http://zastermaster:3002}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env.ship}
     ports:
-      # Host 3002 avoids clash with wasp start on 3001; container still listens on 3001
+      # Host 3002 avoids clash with wasp dev on 3001; container still listens on 3001
       - "127.0.0.1:3002:3001"
 
   client:
@@ -55,7 +55,7 @@ services:
       dockerfile: ship/Dockerfile
       target: client-production
       args:
-        WASP_VERSION: ${WASP_VERSION:-0.24.0}
+        WASP_VERSION: ${WASP_VERSION:-0.27.0}
         REACT_APP_API_URL: ${REACT_APP_API_URL:-http://zastermaster:3002}
     container_name: zastermaster-ship-client
     restart: unless-stopped
@@ -64,7 +64,7 @@ services:
     ports:
       # Friendly URL http://zastermaster (hosts entry) — port 80
       - "127.0.0.1:80:80"
-      # Fallback if something else owns port 80 (avoid 3000 — often taken by wasp start)
+      # Fallback if something else owns port 80 (avoid 3000 — often taken by wasp dev)
       - "127.0.0.1:3080:80"
 
 volumes:

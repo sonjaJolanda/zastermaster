@@ -18,7 +18,7 @@ Personal finance app (German UI): import bank exports, hybrid free categorizatio
 - **Wasp** + React + TypeScript + Prisma + **PostgreSQL**
 - Client ↔ server: **Wasp operations** (queries/actions)
 - UI: Tailwind + **Shadcn/ui**
-- **Dev (maintainers):** App via `wasp start` in **WSL** · Postgres via `docker compose up -d db`
+- **Dev (maintainers):** App via `wasp dev` in **WSL** · Postgres via `docker compose up -d db`
 - **Ship (end users / try-ship):** Full stack in Docker (`docker-compose.ship.yml` — db + server + client). Host: Docker Desktop + Git only — see [`ai/docs/shipping-plan.md`](mdc:ai/docs/shipping-plan.md)
 - **No auth in v1** · **No cloud deploy in v1** · **No job queue in v1** (actions + UI progress)
 

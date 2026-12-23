@@ -51,15 +51,15 @@ Cursor rules in [`.cursor/rules/`](../.cursor/rules/) must match this file.
 | Client ↔ server | **Wasp operations** (queries = read, actions = write) |
 | Database | **PostgreSQL** via Prisma (`schema.prisma`) |
 | DB process (dev) | **PostgreSQL in Docker** (`docker compose up -d db`); `DATABASE_URL` in `.env.server` |
-| App process (dev) | `wasp start` — on Windows, run this **inside WSL** |
+| App process (dev) | `wasp dev` — on Windows, run this **inside WSL** |
 | Distribution (ship) | Full stack in Docker: `docker-compose.ship.yml` (db + server + client). Host needs Docker Desktop + Git only — see [`docs/shipping-plan.md`](docs/shipping-plan.md) / root [`../README.md`](../README.md) |
 | Network | Localhost only in v1 |
 
 **Why this stack:** Full-stack TypeScript with Wasp, Prisma models, typed operations, and a clear path to auth later. PostgreSQL fits Prisma well. **Two run modes:** (1) **Dev** — Docker = Postgres only, app via Wasp CLI in WSL. (2) **Ship** — db + Node server + static client all in Docker so recipients do not need WSL/Node/Wasp.
 
-**Windows / WSL (dev):** Wasp needs a Unix environment — use **WSL** for `wasp start`. Docker Desktop provides the database. Keep the project on the **Linux filesystem** when possible for file watching; `/mnt/c/...` works but can be slower.
+**Windows / WSL (dev):** Wasp needs a Unix environment — use **WSL** for `wasp dev`. Docker Desktop provides the database. Keep the project on the **Linux filesystem** when possible for file watching; `/mnt/c/...` works but can be slower.
 
-**Ship on the same PC:** Safe — separate Compose project and Postgres volume. Ship API uses port **`3002`** so `wasp start` can keep **`3001`**. `start.bat` / `stop.bat` when trying / leaving ship.
+**Ship on the same PC:** Safe — separate Compose project and Postgres volume. Ship API uses port **`3002`** so `wasp dev` can keep **`3001`**. `start.bat` / `stop.bat` when trying / leaving ship.
 
 ```mermaid
 flowchart LR
@@ -81,7 +81,7 @@ docker compose up -d db
 # WSL — run the app (Node + Wasp CLI)
 # DATABASE_URL is in .env.server (see .env.server.example)
 wasp db migrate-dev
-wasp start
+wasp dev
 ```
 
 **Unit tests** (no DB): `npm test` — see [`docs/testing.md`](docs/testing.md). Synthetic fixtures only (no real bank exports). Manual smoke: `Bankauszüge/*_Tester*` + checklist in that doc.

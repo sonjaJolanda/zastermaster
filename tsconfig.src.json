@@ -22,8 +22,9 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "skipLibCheck": true,
     "allowJs": true,
-    "outDir": ".wasp/out/user"
+    "outDir": ".wasp/out/user",
+    "types": ["react", "node"]
   },
-  "include": ["src"],
+  "include": ["src", ".wasp/out/types/app"],
   "exclude": ["**/*.wasp.ts"]
 }

@@ -13,7 +13,7 @@ docker compose up -d db
 
 # In WSL, project directory:
 wasp db migrate-dev
-wasp start
+wasp dev
 ```
 
 - **Dev Docker = PostgreSQL only** (`docker-compose.yml` service `db`). App = **Wasp CLI in WSL**.
@@ -33,5 +33,5 @@ wasp start
 ## Do not
 
 - Suggest installing Wasp on native Windows for **recipients** (ship builds inside Docker)
-- Put the whole Wasp app in Docker for **normal maintainer dev** (keep `wasp start` + db-only Compose)
+- Put the whole Wasp app in Docker for **normal maintainer dev** (keep `wasp dev` + db-only Compose)
 - Cloud-host bank data or commit `.env.ship` / `Bankauszüge/`

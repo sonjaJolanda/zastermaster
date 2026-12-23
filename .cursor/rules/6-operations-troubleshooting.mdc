@@ -9,7 +9,7 @@ alwaysApply: true
 
 - Queries = read; actions = write; implement together in `src/features/.../operations.ts`
 - Client: `useQuery(queryFn, args)` · `await myAction(args)`
-- Throw `HttpError` from `wasp/server` for expected failures; log unexpected errors
+- Throw `HttpError` from `wasp/errors` for expected failures; log unexpected errors
 - Paginate transaction lists; net related pairs in analysis queries
 - Prefer operations over custom `api` routes (APIs only for external webhooks if ever)
 
@@ -20,7 +20,7 @@ alwaysApply: true
 
 ## If broken
 
-- Restart `wasp start` after `main.wasp` / schema changes (stale types)
+- Restart `wasp dev` after `main.wasp` / schema changes (stale types)
 - Check `entities: [...]` on the operation
 - Confirm Postgres is up and `DATABASE_URL` is correct
 - Verify `@src/...` paths in `main.wasp` and `wasp/...` imports in TS

@@ -118,10 +118,10 @@ Dependencies (Node modules, Prisma, Wasp toolchain) are resolved at **image buil
 | Compose file | [`docker-compose.yml`](../../docker-compose.yml) | [`docker-compose.ship.yml`](../../docker-compose.ship.yml) |
 | Project / containers | `zastermaster-db` | `zastermaster-ship-*` |
 | Postgres volume | `zastermaster_pgdata` | `zastermaster_ship_pgdata` |
-| App process | `wasp start` in **WSL** | Server + client **containers** |
+| App process | `wasp dev` in **WSL** | Server + client **containers** |
 | Host ports (typical) | DB `5432`, Wasp `3000`/`3001` | UI `80` (+ fallback `3080`), API **`3002`** |
 
-Dev workflow for day-to-day coding stays unchanged (WSL + `wasp start` + `docker compose up -d db`).
+Dev workflow for day-to-day coding stays unchanged (WSL + `wasp dev` + `docker compose up -d db`).
 
 ### Trying ship on the same PC as dev (safe)
 
@@ -131,9 +131,9 @@ Dev workflow for day-to-day coding stays unchanged (WSL + `wasp start` + `docker
 - Does not modify `.env.server` / `Bankauszüge/` / your WSL Node install
 - Dev Postgres on `5432` can keep running while you try ship
 
-**Parallel with maintainer:** ship API uses host port **`3002`** so `wasp start` can keep **`3001`**. Before / after trying ship you only need `start.bat` / `stop.bat` — no need to stop Wasp for the API port.
+**Parallel with maintainer:** ship API uses host port **`3002`** so `wasp dev` can keep **`3001`**. Before / after trying ship you only need `start.bat` / `stop.bat` — no need to stop Wasp for the API port.
 
-You can leave `docker compose up -d db` (dev) and even `wasp start` running; ship UI is on `80`/`3080`, ship API on `3002`.
+You can leave `docker compose up -d db` (dev) and even `wasp dev` running; ship UI is on `80`/`3080`, ship API on `3002`.
 
 ---
 
@@ -184,7 +184,7 @@ Static design assets live only under **`public/design/`** (logos, nav SVGs, back
 - Git is a second install beside Docker (needed for update path)
 - Port 80 can conflict with other Windows software → fallback `3080`
 - Hosts edit needs one elevated run
-- On a maintainer machine: ship API is on **`3002`** so it can run beside `wasp start` (`3001`)
+- On a maintainer machine: ship API is on **`3002`** so it can run beside `wasp dev` (`3001`)
 
 ---
 

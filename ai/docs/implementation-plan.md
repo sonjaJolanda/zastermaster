@@ -8,7 +8,7 @@ Actionable runbook for building Zaster Master. **Behavior details live in featur
 
 ## Global rules (every coding session)
 
-1. **Stack:** Wasp + React + Prisma + PostgreSQL. No auth. **Dev:** Docker only for Postgres (`docker compose up -d db`) + `wasp start` in WSL. **Ship:** full Docker stack (`docker-compose.ship.yml`) for distribution — see [`shipping-plan.md`](shipping-plan.md). No custom REST for app features.
+1. **Stack:** Wasp + React + Prisma + PostgreSQL. No auth. **Dev:** Docker only for Postgres (`docker compose up -d db`) + `wasp dev` in WSL. **Ship:** full Docker stack (`docker-compose.ship.yml`) for distribution — see [`shipping-plan.md`](shipping-plan.md). No custom REST for app features.
 2. **Source of truth:** [`ai/README.md`](../README.md) · [`prd.md`](prd.md) · feature docs linked on each card.
 3. **Layout:** `src/features/{feature}/operations.ts` + page components; group `main.wasp` with `//#region`.
 4. **German UI** copy. Design: [`design.md`](design.md) (background + logo + frosted panel).
@@ -58,7 +58,7 @@ Slice **13** is client PDF reports for Transaktionen + Analyse ([`reports.md`](r
 ### Thin steps
 
 1. In WSL: create app with `wasp new` (minimal/basic) in the project (or subfolder agreed with user); wire Postgres `DATABASE_URL` in `.env.server`.
-2. Confirm `wasp start` works.
+2. Confirm `wasp dev` works.
 3. Set `app.client.rootComponent` → shell with `<Outlet />`.
 4. Add routes/pages: Upload, Einstellungen, Transaktionen (default), Analyse.
 5. Header: logo (`public/design/Zaster_Master_Logo.svg`), placeholder balance, 4 nav icons; active state; German tooltips.

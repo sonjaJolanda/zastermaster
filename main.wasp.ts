@@ -1,4 +1,4 @@
-import { app, page, route, query, action } from "@wasp.sh/spec";
+import { app, page, route, query, action } from "@wasp/spec";
 import { App } from "./src/App" with { type: "ref" };
 import { AnalysePage } from "./src/pages/AnalysePage" with { type: "ref" };
 import { EinstellungenPage } from "./src/pages/EinstellungenPage" with {
@@ -69,7 +69,7 @@ import { getBackgroundOptions } from "./src/features/backgrounds/operations" wit
 export default app({
   name: "ZasterMaster",
   title: "Zaster Master",
-  wasp: { version: "^0.24.0" },
+  wasp: { version: "^0.27.0" },
   head: [
     "<link rel='icon' href='/favicon.svg' type='image/svg+xml' />",
     "<link rel='preconnect' href='https://fonts.googleapis.com' />",

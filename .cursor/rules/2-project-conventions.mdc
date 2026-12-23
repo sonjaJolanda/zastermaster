@@ -23,5 +23,5 @@ alwaysApply: true
 
 - TypeScript only for app code
 - Install deps with `npm install` (not by stuffing them into `main.wasp`)
-- After `main.wasp` / `schema.prisma` changes, restart `wasp start` if types look stale
+- After `main.wasp` / `schema.prisma` changes, restart `wasp dev` if types look stale
 - Keep `.cursor/rules` aligned with [ai/README.md](mdc:ai/README.md)

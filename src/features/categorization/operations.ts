@@ -1,4 +1,4 @@
-import { HttpError } from "wasp/server";
+import { HttpError } from "wasp/errors";
 import type { CategorizeTransaction } from "wasp/server/operations";
 import { normalizeForMatch } from "./matchKeywords";
 import { suggestKeywordsFromTransaction } from "./suggestKeywords";
